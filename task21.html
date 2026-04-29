@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript</title>
+</head>
+<body>
+    <script type="text/javascript">
+        
+        var electric = '';
+        var water = ''; 
+
+
+        for(var counter = 1; counter <=3; counter++){
+
+            var pokemon = prompt('enter pokemon name: ')
+
+            if (pokemon == 'squirtle' || pokemon == 'lapras' || pokemon == 'greninja'){
+                water += pokemon + ', '
+            }else{
+                electric += pokemon + ', '
+            }
+        }
+
+        console.log('list of electric '+electric)
+        console.log('list of water '+water)
+    </script>
+</body>
+</html>

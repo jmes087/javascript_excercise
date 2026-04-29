@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript</title>
+</head>
+<body>
+    <script type="text/javascript">
+        var number, keep;
+        number = 0;
+        keep = 0;
+        while(number != -1){
+            number = parseInt(prompt('Enter a number: '));
+            if(number == -1){
+                break;
+            }
+            keep+=number;
+        }
+        console.log('Result : ' + keep);
+    </script>
+</body>
+</html>

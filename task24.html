@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript</title>
+</head>
+
+<body>
+    <script type="text/javascript">
+        var random_value, user_input, input_lower, user_win, result, computer_win;
+
+
+        user_win = 0;
+        computer_win = 0;
+        result = '';
+
+
+
+        for (let index = 0; index < 3; index++) {
+            user_input = prompt('input your choice: ');
+            input_lower = user_input.toLowerCase();
+            random_value = Math.floor(Math.random() * 3) + 1;
+
+            if (random_value == 1) {
+                random_value = 'gunting';
+            } else if (random_value == 2) {
+                random_value = 'kertas';
+            } else {
+                random_value = 'batu';
+            }
+
+            if (input_lower == 'kertas' && random_value == 'batu' ||
+                input_lower == 'gunting' && random_value == 'kertas' ||
+                input_lower == 'batu' && random_value == 'gunting'
+            ) {
+                user_win++;
+                result = 'User Win'
+                console.log('User ' + input_lower + ' vs Computer ' + random_value +' '+ result)
+            } else if (input_lower == 'kertas' && random_value == 'gunting' ||
+                input_lower == 'gunting' && random_value == 'batu' ||
+                input_lower == 'batu' && random_value == 'kertas'
+            ) {
+                computer_win++;
+                result = 'Computer Win'
+                console.log('User ' + input_lower + ' vs Computer ' + random_value +' '+ result)
+            } else{
+                console.log('User ' + input_lower + ' vs Computer ' + random_value +' Draw')
+            }
+
+        }
+        
+        if (user_win > computer_win){
+            console.log('User win the game')
+        }else{
+            console.log('Computer win the game')
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript</title>
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: sans-serif;
+        }
+
+        .form-card {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .custom-input {
+            background-color: #f4f5f7;
+            border: none;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            display: block;
+            width: 100%;
+        }
+
+        .btn-blue {
+            background-color: #2b5dff;
+            color: white;
+            width: 180px;
+            border-radius: 6px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        h3 {
+            color: #1a1a2e;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form-card">
+        <div class="w3-center">
+            <h3>Create Account</h3>
+        </div>
+
+        <form id="accountForm">
+            <div class="w3-row-padding" style="margin:0 -16px">
+                <div class="w3-half">
+                    <input class="w3-input w3-round custom-input" type="text" placeholder="First Name" id="fname">
+                </div>
+                <div class="w3-half">
+                    <input class="w3-input w3-round custom-input" type="text" placeholder="Last Name" id="lname">
+                </div>
+            </div>
+
+            <div class="w3-row">
+                <div class="w3-col s12">
+                    <select class="w3-select w3-round custom-input" name="country" id="cntry">
+                        <option value="" disabled selected hidden>Country</option>
+                        <option value="Indonesia">Indonesia</option>
+                        <option value="Malaysia">Malaysia</option>
+                        <option value="America">America</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="w3-row-padding" style="margin:0 -16px">
+                <div class="w3-half">
+                    <input class="w3-input w3-round custom-input" type="email" placeholder="Email Address" id="email">
+                </div>
+                <div class="w3-half">
+                    <input class="w3-input w3-round custom-input" type="text" placeholder="Phone Number" id="pnumber">
+                </div>
+            </div>
+
+            <div class="w3-row-padding" style="margin:0 -16px">
+                <div class="w3-half">
+                    <input class="w3-input w3-round custom-input" type="password" placeholder="Password" id="password">
+                </div>
+                <div class="w3-half">
+                    <input class="w3-input w3-round custom-input" type="password" placeholder="Confirm Password"
+                        id="confirm-password">
+                </div>
+            </div>
+
+            <div class="w3-container">
+                <input class="w3-check" type="checkbox" checked="checked" id="terms">
+                <label for="terms" style="font-size: 14px; margin-left: 8px;"> Terms and Condition</label>
+            </div>
+
+            <div class="w3-center">
+                <button type="button" class="w3-button btn-blue" onclick="enter()">Create</button>
+            </div>
+        </form>
+
+        
+    </div>
+    <div class="w3-conatainer">
+            <div class="w3-container w3-cell">
+                <p id="firstname-show"></p>
+                <p id="lastname-show"></p>
+                <p id="country-show"></p>
+                <p id="email-show"></p>
+                <p id="pnumber-show"></p>
+                <p id="password-show"></p>
+                <p id="confirm-password-show"></p>
+                <p id="check"></p>
+            </div>
+        </div>
+
+    <script>
+        function enter() {
+            var fname,lname,country,email,phonenumber,password,confirm_password,check;
+
+            fname = document.getElementById("fname").value;
+            lname = document.getElementById("lname").value;
+            country = document.getElementById("cntry").value;
+            email = document.getElementById("email").value;
+            phonenumber = document.getElementById("pnumber").value;
+            password = document.getElementById("password").value;
+            confirm_password = document.getElementById("confirm-password").value;
+
+
+            check = password == confirm_password;
+            
+            document.getElementById("firstname-show").innerHTML = fname;
+            document.getElementById("lastname-show").innerHTML = lname;
+            document.getElementById("country-show").innerHTML = country;
+            document.getElementById("email-show").innerHTML = email;
+            document.getElementById("pnumber-show").innerHTML = phonenumber;
+            document.getElementById("password-show").innerHTML = password;
+            document.getElementById("confirm-password-show").innerHTML = confirm_password;
+
+            if(check){
+                document.getElementById("check").innerHTML = 'Password sama dengan Confirm Password';
+            }else{
+                document.getElementById("check").innerHTML = 'Password tidak sama dengan Confirm Password';
+            }
+
+        }
+    </script>
+</body>
+
+</html>
